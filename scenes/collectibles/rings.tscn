@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bylnm45x8sthr"]
 
 [ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_04qv2"]
+[ext_resource type="Script" uid="uid://c011ec71b1e5" path="res://scripts/collectible.gd" id="2_collectible"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i3pi0"]
 atlas = ExtResource("1_04qv2")
@@ -56,6 +57,9 @@ animations = [{
 radius = 5.0990195
 
 [node name="rings" type="Node2D" unique_id=550086884]
+script = ExtResource("2_collectible")
+type = "rings"
+value = 1.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=707045147]
 position = Vector2(0, -5)

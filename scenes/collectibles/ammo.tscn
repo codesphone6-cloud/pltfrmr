@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://n61xgsih627p"]
+
+[ext_resource type="Texture2D" uid="uid://jf5sjjjksn4j" path="res://assets/1-bit_kit-craftpix/GUI/Icons.png" id="1_xiy6q"]
+[ext_resource type="Script" uid="uid://c011ec71b1e5" path="res://scripts/collectible.gd" id="1_collectible"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00oex"]
+atlas = ExtResource("1_xiy6q")
+region = Rect2(83, 19, 11, 11)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00oex"]
+size = Vector2(12, 12)
+
+[node name="ammo" type="Node2D" unique_id=853070136]
+script = ExtResource("1_collectible")
+type = "ammo"
+value = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1678950796]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_00oex")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=754052983]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=989122185]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_00oex")

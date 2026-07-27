@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c3sf4n0vmsgf1"]
 
 [ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_xypyu"]
+[ext_resource type="Script" uid="uid://c011ec71b1e5" path="res://scripts/collectible.gd" id="2_collectible"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bkhle"]
 atlas = ExtResource("1_xypyu")
@@ -56,6 +57,8 @@ animations = [{
 size = Vector2(14, 7)
 
 [node name="key" type="Node2D" unique_id=850820680]
+script = ExtResource("2_collectible")
+type = "key"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1194564089]
 texture_filter = 1

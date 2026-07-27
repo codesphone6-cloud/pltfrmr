@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btmpn4ilprmm0"]
 
 [ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_qygne"]
+[ext_resource type="Script" uid="uid://c011ec71b1e5" path="res://scripts/collectible.gd" id="2_collectible"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
 radius = 6.0827627
@@ -56,6 +57,8 @@ animations = [{
 }]
 
 [node name="coin" type="Node2D" unique_id=785308230]
+script = ExtResource("2_collectible")
+type = "coin"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=193084170]
 position = Vector2(0, -6)

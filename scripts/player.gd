@@ -17,10 +17,15 @@ var shooting := false
 var current_health: float = 100.0
 var is_knocked_back := false
 
+@export var fire_rate: float = 0.3
+var fire_cooldown_timer: float = 0.0
+var bullets_in_magazine: int = 6
+
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
 	Global.player = self
+	Global.is_game_over = false
 	Global.player_health_changed.emit(current_health, max_health)
 
 func _exit_tree() -> void:
@@ -28,6 +33,9 @@ func _exit_tree() -> void:
 		Global.player = null
 
 func take_damage(amount: float, knockback_velocity: Vector2 = Vector2.ZERO) -> void:
+	if current_health <= 0.0:
+		return
+		
 	current_health = clamp(current_health - amount, 0.0, max_health)
 	Global.player_health_changed.emit(current_health, max_health)
 	
@@ -45,12 +53,25 @@ func heal(amount: float) -> void:
 	Global.player_health_changed.emit(current_health, max_health)
 
 func die() -> void:
-	Global.player_died.emit()
 	print("Player died!")
-	get_tree().reload_current_scene()
+	if Global.lives > 0:
+		Global.lives -= 1
+		Global.player_died.emit()
+		get_tree().call_deferred("reload_current_scene")
+	else:
+		Global.is_game_over = true
+		Global.player_died.emit()
+		set_physics_process(false)
+		is_knocked_back = false
+		velocity = Vector2.ZERO
+		if sprite:
+			sprite.play("idle")
 
 
 func _physics_process(delta: float) -> void:
+	if fire_cooldown_timer > 0.0:
+		fire_cooldown_timer -= delta
+		
 	var direction := Input.get_axis("backward", "forward")
 
 	# Gravity
@@ -80,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, 8.0)
 
 	# Fire
-	if Input.is_action_just_pressed("fire") and is_on_floor():
+	if Input.is_action_just_pressed("fire") and is_on_floor() and fire_cooldown_timer <= 0.0:
 		shoot(direction)
 
 	move_and_slide()
@@ -102,6 +123,17 @@ func _physics_process(delta: float) -> void:
 			sprite.play("idle")
 
 func shoot(direction: float) -> void:
+	if bullets_in_magazine <= 0:
+		if Global.ammo > 0:
+			Global.ammo -= 1
+			bullets_in_magazine = 6
+		else:
+			print("Out of ammo!")
+			return
+
+	bullets_in_magazine -= 1
+	fire_cooldown_timer = fire_rate
+
 	var bullet = bullet_scene.instantiate()
 	if "shooter" in bullet:
 		bullet.shooter = self

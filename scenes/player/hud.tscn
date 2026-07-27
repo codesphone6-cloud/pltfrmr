@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://1ua1hft1wi6c" path="res://assets/1-bit_kit-craftpix/GUI/GUI_Elements.png" id="1_2ywit"]
 [ext_resource type="Script" uid="uid://dkvmrejlohste" path="res://scripts/hud.gd" id="1_g5ksd"]
+[ext_resource type="Texture2D" uid="uid://bii1e5cs6korg" path="res://assets/1-bit_kit-craftpix/GUI/Tileset_GUI.png" id="3_xivtj"]
+[ext_resource type="Texture2D" uid="uid://jf5sjjjksn4j" path="res://assets/1-bit_kit-craftpix/GUI/Icons.png" id="4_xpwvb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vt1kt"]
 atlas = ExtResource("1_2ywit")
@@ -26,6 +28,41 @@ region = Rect2(64, 48, 32, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_kmcco"]
 atlas = ExtResource("1_2ywit")
 region = Rect2(39, 87, 23, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3jjs"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(83, 19, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxl5d"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(19, 19, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vas50"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(67, 6, 11, 6)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_xivtj"]
+load_path = "res://.godot/imported/Icons.png-3f29209e0339d6b509c2a285b7491e46.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v82ke"]
+atlas = SubResource("CompressedTexture2D_xivtj")
+region = Rect2(35, 67, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nhg7b"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(83, 3, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xivtj"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(4, 19, 9, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xpwvb"]
+atlas = ExtResource("4_xpwvb")
+region = Rect2(68, 19, 9, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqd7n"]
+atlas = ExtResource("3_xivtj")
+region = Rect2(96, 317, 48, 16)
 
 [node name="HUD" type="Control" unique_id=1647001328]
 texture_filter = 1
@@ -78,3 +115,131 @@ offset_right = 26.0
 offset_bottom = 37.0
 texture = SubResource("AtlasTexture_kmcco")
 expand_mode = 1
+
+[node name="ammo" type="TextureRect" parent="." unique_id=599679867]
+layout_mode = 0
+offset_top = 168.0
+offset_right = 40.0
+offset_bottom = 208.0
+texture = SubResource("AtlasTexture_e3jjs")
+
+[node name="count" type="Label" parent="ammo" unique_id=565290275]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 88.0
+offset_bottom = 40.0
+
+[node name="star" type="TextureRect" parent="." unique_id=1760514367]
+layout_mode = 0
+offset_top = 216.0
+offset_right = 40.5
+offset_bottom = 255.5
+texture = SubResource("AtlasTexture_oxl5d")
+
+[node name="count" type="Label" parent="star" unique_id=73231434]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 88.0
+offset_bottom = 40.0
+
+[node name="key" type="TextureRect" parent="." unique_id=246646095]
+layout_mode = 0
+offset_left = 240.0
+offset_right = 288.0
+offset_bottom = 32.0
+texture = SubResource("AtlasTexture_vas50")
+
+[node name="count" type="Label" parent="key" unique_id=654514253]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 88.0
+offset_bottom = 32.0
+
+[node name="rings" type="TextureRect" parent="." unique_id=1562434166]
+layout_mode = 0
+offset_left = 336.0
+offset_right = 384.0
+offset_bottom = 32.0
+texture = SubResource("AtlasTexture_v82ke")
+
+[node name="count" type="Label" parent="rings" unique_id=1465051152]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 96.0
+offset_bottom = 32.0
+
+[node name="lives" type="TextureRect" parent="." unique_id=2058062800]
+layout_mode = 0
+offset_left = 864.0
+offset_right = 904.5
+offset_bottom = 39.5
+texture = SubResource("AtlasTexture_nhg7b")
+
+[node name="count" type="Label" parent="lives" unique_id=1496243795]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 88.0
+offset_bottom = 40.0
+
+[node name="coin" type="TextureRect" parent="." unique_id=1339398271]
+layout_mode = 0
+offset_left = 952.0
+offset_right = 992.0
+offset_bottom = 40.0
+texture = SubResource("AtlasTexture_xivtj")
+
+[node name="count" type="Label" parent="coin" unique_id=2060947539]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 88.0
+offset_bottom = 40.0
+
+[node name="gems" type="TextureRect" parent="." unique_id=920021200]
+layout_mode = 0
+offset_left = 1048.0
+offset_right = 1088.0
+offset_bottom = 40.0
+texture = SubResource("AtlasTexture_xpwvb")
+
+[node name="count" type="Label" parent="gems" unique_id=1828534192]
+layout_mode = 0
+offset_left = 48.0
+offset_right = 88.0
+offset_bottom = 40.0
+
+[node name="game_over" type="TextureRect" parent="." unique_id=345108429]
+visible = false
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_nqd7n")
+metadata/_edit_use_anchors_ = true
+
+[node name="text" type="RichTextLabel" parent="game_over" unique_id=1403509255]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

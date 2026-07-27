@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var damage: float = 20.0
+@export var knockback_force: float = 300.0
 @export var idle_duration: float = 5.0
 @export var fire_duration: float = 10.0
 
@@ -46,4 +47,10 @@ func _on_body_entered(body: Node) -> void:
 
 func _damage_body(body: Node) -> void:
 	if body.has_method("take_damage"):
-		body.take_damage(damage)
+		var knockback_dir = (body.global_position - global_position).normalized()
+		if knockback_dir == Vector2.ZERO:
+			knockback_dir = Vector2.UP
+		
+		# Combine direction and standard upward boost to lift player off floor
+		var knockback_vel = (knockback_dir + Vector2.UP * 0.5).normalized() * knockback_force
+		body.take_damage(damage, knockback_vel)
