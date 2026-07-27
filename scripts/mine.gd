@@ -41,7 +41,7 @@ func trigger_blast() -> void:
 	queue_free()
 
 func _on_blast_frame_changed() -> void:
-	if sprite.animation == "blast" and sprite.frame >= 3:
+	if sprite.animation == "blast" and sprite.frame >= 1:
 		_apply_blast_damage()
 
 func _apply_blast_damage() -> void:

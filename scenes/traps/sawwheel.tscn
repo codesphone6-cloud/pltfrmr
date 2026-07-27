@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mue07mchjuo1"]
 
 [ext_resource type="Texture2D" uid="uid://cbovel5bu1f0i" path="res://assets/1-bit_kit-craftpix/Traps/Trap5.png" id="1_tnvmj"]
+[ext_resource type="Script" uid="uid://d0amgo4fd85lc" path="res://scripts/sawwheel.gd" id="1_wbk6p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vvh4y"]
 atlas = ExtResource("1_tnvmj")
@@ -42,13 +43,15 @@ animations = [{
 radius = 22.022715
 
 [node name="sawwheel" type="Node2D" unique_id=202478198]
+script = ExtResource("1_wbk6p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728411626]
 texture_filter = 1
 position = Vector2(0, -2)
 sprite_frames = SubResource("SpriteFrames_00oex")
 animation = &"idle"
-frame_progress = 0.8138014
+autoplay = "idle"
+frame_progress = 0.2547598
 
 [node name="hitzone" type="Area2D" parent="." unique_id=279096003]
 

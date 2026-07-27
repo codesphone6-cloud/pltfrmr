@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ce21whpcisc1v"]
 
+[ext_resource type="Script" uid="uid://r32p3pvc6nod" path="res://scripts/sparks.gd" id="1_70mys"]
 [ext_resource type="Texture2D" uid="uid://c842ylmsmveny" path="res://assets/1-bit_kit-craftpix/Traps/Trap3.png" id="1_xxqkp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8buta"]
@@ -88,13 +89,13 @@ animations = [{
 size = Vector2(18, 59)
 
 [node name="sparks" type="Node2D" unique_id=143655204]
+script = ExtResource("1_70mys")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451658223]
 texture_filter = 1
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_favx4")
 animation = &"fire"
-autoplay = "fire"
 
 [node name="hitzone" type="Area2D" parent="." unique_id=267058892]
 

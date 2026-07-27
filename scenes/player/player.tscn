@@ -239,7 +239,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_00oex"]
-radius = 4.0
+radius = 5.0
 height = 24.0
 
 [node name="player" type="CharacterBody2D" unique_id=2118865142]
@@ -250,19 +250,23 @@ texture_filter = 1
 position = Vector2(0, -11)
 sprite_frames = SubResource("SpriteFrames_00oex")
 animation = &"walk-fire"
+frame = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1542325603]
-position = Vector2(0, -12)
+position = Vector2(0, -13)
 shape = SubResource("CapsuleShape2D_00oex")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1498935027]
-position = Vector2(140, -115)
+position = Vector2(140, -70)
 scale = Vector2(-1, 1)
 zoom = Vector2(2, 2)
+limit_left = -128
+limit_right = 1176
+limit_bottom = 840
 position_smoothing_enabled = true
 drag_vertical_enabled = true
 drag_top_margin = 0.62
-drag_bottom_margin = 0.04
+drag_bottom_margin = 0.05
 editor_draw_drag_margin = true
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=466864948]

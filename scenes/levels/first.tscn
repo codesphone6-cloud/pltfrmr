@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://d04dmyvptgso2" path="res://scenes/traps/flames.tscn" id="4_ji7av"]
 [ext_resource type="PackedScene" uid="uid://cm1fal4cuwcif" path="res://scenes/player/player.tscn" id="5_yk374"]
 [ext_resource type="PackedScene" uid="uid://c8dxjcerb4jyu" path="res://scenes/traps/mine.tscn" id="6_x7nvi"]
+[ext_resource type="PackedScene" uid="uid://ce21whpcisc1v" path="res://scenes/traps/sparks.tscn" id="7_4wnk0"]
+[ext_resource type="PackedScene" uid="uid://mue07mchjuo1" path="res://scenes/traps/sawwheel.tscn" id="8_mdekq"]
+[ext_resource type="PackedScene" uid="uid://bmbocsnbic0n0" path="res://scenes/traps/spikes.tscn" id="9_q46qt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ilill"]
 texture = ExtResource("1_x7nvi")
@@ -760,6 +763,140 @@ texture = ExtResource("1_x7nvi")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_pquk8")
 
+[sub_resource type="Animation" id="Animation_x7nvi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mine4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(543.99994, 660.025)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mine:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(796, 660.025)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("mine2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(952.99994, 660.025)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("mine3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(387, 660.025)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sawwheel:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-57.825, 744)]
+}
+
+[sub_resource type="Animation" id="Animation_4wnk0"]
+resource_name = "mine"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mine4:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(543.99994, 800), Vector2(543.99994, 660.025)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mine:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(796, 801), Vector2(796, 660.025)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("mine2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(952.99994, 802), Vector2(952.99994, 660.025)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("mine3:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(387, 799), Vector2(387, 660.025)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("sawwheel:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(39, 744), Vector2(-57.825, 744)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mdekq"]
+_data = {
+&"RESET": SubResource("Animation_x7nvi"),
+&"mine": SubResource("Animation_4wnk0")
+}
+
 [node name="Node2D" type="Node2D" unique_id=603008432]
 
 [node name="bg" type="CanvasLayer" parent="." unique_id=1165682849]
@@ -789,11 +926,54 @@ tile_map_data = PackedByteArray("AAACACcAAAANAAAAAAADACcAAAANAAAAAAAEACcAAAANAAA
 tile_set = SubResource("TileSet_vt1kt")
 
 [node name="player" parent="." unique_id=2118865142 instance=ExtResource("5_yk374")]
-position = Vector2(240, 160)
+position = Vector2(1074, 786)
 
 [node name="flames" parent="." unique_id=143655204 instance=ExtResource("4_ji7av")]
-position = Vector2(360, 136)
+position = Vector2(172.00002, 819)
+scale = Vector2(3.07, 3.07)
+idle_duration = 1.0
+fire_duration = 3.0
 
 [node name="mine" parent="." unique_id=641814130 instance=ExtResource("6_x7nvi")]
-position = Vector2(328, 192)
-knockback_force = 5000.0
+position = Vector2(796, 660.025)
+scale = Vector2(0.8598318, 0.87315375)
+damage = 10.0
+knockback_force = 800.0
+
+[node name="mine2" parent="." unique_id=968841913 instance=ExtResource("6_x7nvi")]
+position = Vector2(952.99994, 660.025)
+scale = Vector2(0.8598318, 0.87315375)
+damage = 10.0
+knockback_force = 800.0
+
+[node name="mine3" parent="." unique_id=1335825285 instance=ExtResource("6_x7nvi")]
+position = Vector2(387, 660.025)
+scale = Vector2(0.8598318, 0.87315375)
+damage = 10.0
+knockback_force = 800.0
+
+[node name="mine4" parent="." unique_id=1437076765 instance=ExtResource("6_x7nvi")]
+position = Vector2(543.99994, 660.025)
+scale = Vector2(0.8598318, 0.87315375)
+damage = 10.0
+knockback_force = 800.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1942000171]
+libraries/ = SubResource("AnimationLibrary_mdekq")
+autoplay = &"mine"
+speed_scale = 3.0
+
+[node name="sparks" parent="." unique_id=822392462 instance=ExtResource("7_4wnk0")]
+position = Vector2(587, 783.99994)
+scale = Vector2(2.055, 2.055)
+idle_duration = 1.0
+fire_duration = 3.0
+
+[node name="sawwheel" parent="." unique_id=202478198 instance=ExtResource("8_mdekq")]
+position = Vector2(-57.825, 744)
+damage = 5.0
+
+[node name="spikes" parent="." unique_id=1547684883 instance=ExtResource("9_q46qt")]
+position = Vector2(69, 798)
+damage = 5.0
+knockback_force = 800.0

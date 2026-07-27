@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bmbocsnbic0n0"]
 
 [ext_resource type="Texture2D" uid="uid://dv3fymxs7vnlb" path="res://assets/1-bit_kit-craftpix/Traps/Trap4.png" id="1_5pg7g"]
+[ext_resource type="Script" uid="uid://dueqxyooi7of2" path="res://scripts/spikes.gd" id="1_k7bup"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xbcdo"]
 atlas = ExtResource("1_5pg7g")
@@ -70,6 +71,7 @@ animations = [{
 size = Vector2(36, 31)
 
 [node name="spikes" type="Node2D" unique_id=143655204]
+script = ExtResource("1_k7bup")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451658223]
 texture_filter = 1

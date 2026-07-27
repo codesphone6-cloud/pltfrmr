@@ -75,7 +75,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"blast",
-"speed": 11.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -87,7 +87,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_st5ho"]
-radius = 17.564169
+radius = 24.505102
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
 radius = 24.505102
@@ -101,10 +101,9 @@ texture_filter = 1
 position = Vector2(0, -25)
 sprite_frames = SubResource("SpriteFrames_plt5w")
 animation = &"blast"
-frame = 8
-frame_progress = 1.0
 
 [node name="hitzone" type="Area2D" parent="." unique_id=267058892]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1177427839]
 position = Vector2(-0.5, -24.5)
@@ -112,6 +111,7 @@ shape = SubResource("CircleShape2D_st5ho")
 debug_color = Color(1, 0.017027456, 0.017171511, 0.41960785)
 
 [node name="detection_area" type="Area2D" parent="." unique_id=267058893]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=1177427840]
 position = Vector2(-0.5, -24.5)

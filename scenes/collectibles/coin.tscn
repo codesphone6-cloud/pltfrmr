@@ -67,4 +67,5 @@ shape = SubResource("CircleShape2D_omyp5")
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_00oex")
 animation = &"idle"
+autoplay = "idle"
 frame_progress = 0.7378871
