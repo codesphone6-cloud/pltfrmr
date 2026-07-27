@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b1rtp2ixhjcwk"]
 
 [ext_resource type="Texture2D" uid="uid://1ua1hft1wi6c" path="res://assets/1-bit_kit-craftpix/GUI/GUI_Elements.png" id="1_2ywit"]
+[ext_resource type="Script" uid="uid://dkvmrejlohste" path="res://scripts/hud.gd" id="1_g5ksd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vt1kt"]
 atlas = ExtResource("1_2ywit")
@@ -36,6 +37,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_g5ksd")
 
 [node name="profile" type="TextureRect" parent="." unique_id=1931913402]
 layout_mode = 0
@@ -58,7 +60,7 @@ texture_under = SubResource("AtlasTexture_00oex")
 texture_progress = SubResource("AtlasTexture_omyp5")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="profile" unique_id=536511497]
+[node name="energy" type="TextureProgressBar" parent="profile" unique_id=536511497]
 layout_mode = 0
 offset_left = 28.0
 offset_top = 17.0
@@ -68,7 +70,7 @@ nine_patch_stretch = true
 texture_under = SubResource("AtlasTexture_tvegt")
 texture_progress = SubResource("AtlasTexture_2ywit")
 
-[node name="TextureRect" type="TextureRect" parent="profile" unique_id=740352833]
+[node name="profile_pic" type="TextureRect" parent="profile" unique_id=740352833]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 4.0

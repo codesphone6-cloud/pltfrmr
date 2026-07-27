@@ -13,10 +13,46 @@ const JUMP_VELOCITY = -500.0
 var facing_right := true
 var shooting := false
 
+@export var max_health: float = 100.0
+var current_health: float = 100.0
+var is_knocked_back := false
+
+
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
+	Global.player = self
+	Global.player_health_changed.emit(current_health, max_health)
+
+func _exit_tree() -> void:
+	if Global.player == self:
+		Global.player = null
+
+func take_damage(amount: float, knockback_velocity: Vector2 = Vector2.ZERO) -> void:
+	current_health = clamp(current_health - amount, 0.0, max_health)
+	Global.player_health_changed.emit(current_health, max_health)
+	
+	if knockback_velocity != Vector2.ZERO:
+		velocity = knockback_velocity
+		is_knocked_back = true
+		var timer = get_tree().create_timer(0.25)
+		timer.timeout.connect(func(): is_knocked_back = false)
+		
+	if current_health <= 0.0:
+		die()
+
+func heal(amount: float) -> void:
+	current_health = clamp(current_health + amount, 0.0, max_health)
+	Global.player_health_changed.emit(current_health, max_health)
+
+func die() -> void:
+	Global.player_died.emit()
+	print("Player died!")
+	get_tree().reload_current_scene()
+
 
 func _physics_process(delta: float) -> void:
+	var direction := Input.get_axis("backward", "forward")
+
 	# Gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -24,22 +60,24 @@ func _physics_process(delta: float) -> void:
 		# Apply a small downward velocity to keep the player snapped to the floor
 		velocity.y = 10.0
 
-	# Jump
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		sprite.play("jump")
+	if not is_knocked_back:
+		# Jump
+		if Input.is_action_just_pressed("jump") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+			sprite.play("jump")
 
-	# Horizontal movement
-	var direction := Input.get_axis("backward", "forward")
-
-	if direction != 0:
-		velocity.x = direction * SPEED
-		facing_right = direction > 0
-		sprite.flip_h = !facing_right
-		
-		muzzle.position.x = abs(muzzle.position.x) if facing_right else -abs(muzzle.position.x)
+		# Horizontal movement
+		if direction != 0:
+			velocity.x = direction * SPEED
+			facing_right = direction > 0
+			sprite.flip_h = !facing_right
+			
+			muzzle.position.x = abs(muzzle.position.x) if facing_right else -abs(muzzle.position.x)
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		# Apply friction/damping to control horizontal speed decay while knocked back
+		velocity.x = move_toward(velocity.x, 0, 8.0)
 
 	# Fire
 	if Input.is_action_just_pressed("fire") and is_on_floor():

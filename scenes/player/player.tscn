@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6k3go6iomppv" path="res://scripts/player.gd" id="1_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dv36you75ffjc" path="res://assets/1-bit_kit-craftpix/Main_Characters/Char_Boy.png" id="2_qlg0r"]
-[ext_resource type="PackedScene" uid="uid://b1rtp2ixhjcwk" path="res://scenes/player/gui.tscn" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://b1rtp2ixhjcwk" path="res://scenes/player/hud.tscn" id="3_gmlin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
 atlas = ExtResource("2_qlg0r")
@@ -239,7 +239,8 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_00oex"]
-height = 26.0
+radius = 4.0
+height = 24.0
 
 [node name="player" type="CharacterBody2D" unique_id=2118865142]
 script = ExtResource("1_dqkch")
@@ -251,7 +252,7 @@ sprite_frames = SubResource("SpriteFrames_00oex")
 animation = &"walk-fire"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1542325603]
-position = Vector2(0, -14)
+position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_00oex")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1498935027]

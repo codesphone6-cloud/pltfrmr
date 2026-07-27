@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c8dxjcerb4jyu"]
 
 [ext_resource type="Texture2D" uid="uid://co57rsm7hu8vi" path="res://assets/1-bit_kit-craftpix/Traps/Trap1.png" id="1_kqr42"]
+[ext_resource type="Script" uid="uid://lqda23kp6ne4" path="res://scripts/mine.gd" id="2_mine"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yym1a"]
 atlas = ExtResource("1_kqr42")
@@ -74,7 +75,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"blast",
-"speed": 7.0
+"speed": 11.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -88,7 +89,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_st5ho"]
 radius = 17.564169
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_detection"]
+radius = 24.505102
+
 [node name="mine" type="Node2D" unique_id=143655204]
+script = ExtResource("2_mine")
+knockback_force = 600.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451658223]
 texture_filter = 1
@@ -103,3 +109,11 @@ frame_progress = 1.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1177427839]
 position = Vector2(-0.5, -24.5)
 shape = SubResource("CircleShape2D_st5ho")
+debug_color = Color(1, 0.017027456, 0.017171511, 0.41960785)
+
+[node name="detection_area" type="Area2D" parent="." unique_id=267058893]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detection_area" unique_id=1177427840]
+position = Vector2(-0.5, -24.5)
+shape = SubResource("CircleShape2D_detection")
+debug_color = Color(2.4065375e-06, 0.64912933, 0.1675739, 0.41960785)

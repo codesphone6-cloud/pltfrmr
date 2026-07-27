@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://d04dmyvptgso2"]
 
 [ext_resource type="Texture2D" uid="uid://dpcphu7gwqeja" path="res://assets/1-bit_kit-craftpix/Traps/Trap2.png" id="1_q7rf5"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1uo3d"]
-atlas = ExtResource("1_q7rf5")
-region = Rect2(0, 0, 16, 64)
+[ext_resource type="Script" uid="uid://xj6vvy0t82gn" path="res://scripts/flames.gd" id="2_flames"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dusva"]
 atlas = ExtResource("1_q7rf5")
@@ -38,6 +35,10 @@ region = Rect2(112, 0, 16, 64)
 atlas = ExtResource("1_q7rf5")
 region = Rect2(128, 0, 16, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1uo3d"]
+atlas = ExtResource("1_q7rf5")
+region = Rect2(0, 0, 16, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vccg3"]
 atlas = ExtResource("1_q7rf5")
 region = Rect2(0, 0, 16, 64)
@@ -45,9 +46,6 @@ region = Rect2(0, 0, 16, 64)
 [sub_resource type="SpriteFrames" id="SpriteFrames_psbcw"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1uo3d")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dusva")
 }, {
@@ -77,7 +75,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fire",
-"speed": 10.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -91,17 +89,17 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xisrm"]
 size = Vector2(14, 51)
 
-[node name="sparks" type="Node2D" unique_id=143655204]
+[node name="flames" type="Node2D" unique_id=143655204]
+script = ExtResource("2_flames")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451658223]
 texture_filter = 1
 position = Vector2(0, -40)
 sprite_frames = SubResource("SpriteFrames_psbcw")
-animation = &"idle"
-autoplay = "fire"
-frame_progress = 0.06859674
+animation = &"fire"
 
 [node name="hitzone" type="Area2D" parent="." unique_id=267058892]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1177427839]
 position = Vector2(0, -34.5)
