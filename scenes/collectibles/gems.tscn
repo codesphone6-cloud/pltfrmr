@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bmqatsji81q0n"]
+
+[ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_5bofb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sidu"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vo3cm"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbawj"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wtwu"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_142da"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1msv"]
+atlas = ExtResource("1_5bofb")
+region = Rect2(80, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sidu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vo3cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbawj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3wtwu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_142da")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1msv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
+radius = 6.0827627
+
+[node name="gems" type="Node2D" unique_id=1025181137]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1786880495]
+position = Vector2(0, -7)
+sprite_frames = SubResource("SpriteFrames_00oex")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=643297474]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1639213692]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_omyp5")

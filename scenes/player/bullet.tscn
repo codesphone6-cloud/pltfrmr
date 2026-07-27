@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dp5ntwhv7ppvc"]
+
+[ext_resource type="Texture2D" uid="uid://dkhmfglumoamy" path="res://assets/1-bit_kit-craftpix/Main_Characters/Char_fire.png" id="1_mkf8s"]
+[ext_resource type="Script" uid="uid://s6qiu8aktk87" path="res://scripts/bullet.gd" id="1_y25gk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
+radius = 4.1231055
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y25gk"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoqba"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qncy5"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tamys"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26lx3"]
+atlas = ExtResource("1_mkf8s")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y25gk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5glv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoqba")
+}],
+"loop": 1,
+"name": &"flying",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qncy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tamys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26lx3")
+}],
+"loop": 0,
+"name": &"impact",
+"speed": 4.0
+}]
+
+[node name="Area2D" type="Area2D" unique_id=111685770]
+script = ExtResource("1_y25gk")
+speed = 400.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1840426879]
+shape = SubResource("CircleShape2D_omyp5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=88470339]
+texture_filter = 1
+position = Vector2(-3, -6)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"flying"
+frame_progress = 0.07806439

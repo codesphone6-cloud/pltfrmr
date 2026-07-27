@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://btmpn4ilprmm0"]
+
+[ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_qygne"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
+radius = 6.0827627
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ais5i"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6jfl"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_867vd"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bo6c2"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clxuu"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yyguw"]
+atlas = ExtResource("1_qygne")
+region = Rect2(0, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ais5i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6jfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_867vd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bo6c2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clxuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yyguw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[node name="coin" type="Node2D" unique_id=785308230]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=193084170]
+position = Vector2(0, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=309179600]
+shape = SubResource("CircleShape2D_omyp5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=20153812]
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"idle"
+frame_progress = 0.7378871

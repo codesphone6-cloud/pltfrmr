@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bylnm45x8sthr"]
+
+[ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_04qv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pi0"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w85xy"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfmyf"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0goc"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67oft"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1ewm"]
+atlas = ExtResource("1_04qv2")
+region = Rect2(48, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w85xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfmyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0goc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67oft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1ewm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
+radius = 5.0990195
+
+[node name="rings" type="Node2D" unique_id=550086884]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=707045147]
+position = Vector2(0, -5)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"idle"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1176801044]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1742815183]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_omyp5")

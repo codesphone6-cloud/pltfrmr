@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b1rtp2ixhjcwk"]
+
+[ext_resource type="Texture2D" uid="uid://1ua1hft1wi6c" path="res://assets/1-bit_kit-craftpix/GUI/GUI_Elements.png" id="1_2ywit"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt1kt"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(36, 4, 60, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00oex"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(64, 4, 32, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omyp5"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(0, 4, 32, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvegt"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(64, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ywit"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(64, 48, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmcco"]
+atlas = ExtResource("1_2ywit")
+region = Rect2(39, 87, 23, 23)
+
+[node name="HUD" type="Control" unique_id=1647001328]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="profile" type="TextureRect" parent="." unique_id=1931913402]
+layout_mode = 0
+offset_right = 60.0
+offset_bottom = 40.0
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_vt1kt")
+
+[node name="health" type="TextureProgressBar" parent="profile" unique_id=1754963541]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46666667
+anchor_right = 0.46666667
+anchor_bottom = 0.125
+offset_right = 32.0
+offset_bottom = 12.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_00oex")
+texture_progress = SubResource("AtlasTexture_omyp5")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="profile" unique_id=536511497]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 17.0
+offset_right = 60.0
+offset_bottom = 40.0
+nine_patch_stretch = true
+texture_under = SubResource("AtlasTexture_tvegt")
+texture_progress = SubResource("AtlasTexture_2ywit")
+
+[node name="TextureRect" type="TextureRect" parent="profile" unique_id=740352833]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 26.0
+offset_bottom = 37.0
+texture = SubResource("AtlasTexture_kmcco")
+expand_mode = 1

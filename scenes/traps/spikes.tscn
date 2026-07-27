@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bmbocsnbic0n0"]
+
+[ext_resource type="Texture2D" uid="uid://dv3fymxs7vnlb" path="res://assets/1-bit_kit-craftpix/Traps/Trap4.png" id="1_5pg7g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbcdo"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bflj7"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd5gq"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vi4p"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4mxr"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa8pu"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmogx"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hxik"]
+atlas = ExtResource("1_5pg7g")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbcdo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bflj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kd5gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vi4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4mxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa8pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmogx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hxik")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 13.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5pg7g"]
+size = Vector2(36, 31)
+
+[node name="spikes" type="Node2D" unique_id=143655204]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1451658223]
+texture_filter = 1
+position = Vector2(0, -25)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"idle"
+frame_progress = 0.52185774
+
+[node name="hitzone" type="Area2D" parent="." unique_id=267058892]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1177427839]
+position = Vector2(0, -29.5)
+shape = SubResource("RectangleShape2D_5pg7g")

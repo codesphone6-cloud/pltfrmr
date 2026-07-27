@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://mue07mchjuo1"]
+
+[ext_resource type="Texture2D" uid="uid://cbovel5bu1f0i" path="res://assets/1-bit_kit-craftpix/Traps/Trap5.png" id="1_tnvmj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvh4y"]
+atlas = ExtResource("1_tnvmj")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fl5ck"]
+atlas = ExtResource("1_tnvmj")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esdie"]
+atlas = ExtResource("1_tnvmj")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epehl"]
+atlas = ExtResource("1_tnvmj")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvh4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fl5ck")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esdie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epehl")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 26.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_00oex"]
+radius = 22.022715
+
+[node name="sawwheel" type="Node2D" unique_id=202478198]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728411626]
+texture_filter = 1
+position = Vector2(0, -2)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"idle"
+frame_progress = 0.8138014
+
+[node name="hitzone" type="Area2D" parent="." unique_id=279096003]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1823739003]
+shape = SubResource("CircleShape2D_00oex")

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://47xbpti1y6mf"]
+
+[ext_resource type="Texture2D" uid="uid://dv044ypgh4xdh" path="res://assets/1-bit_kit-craftpix/Objects/Items.png" id="1_u24sl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f5p60"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brfcc"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kuip"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dtmn"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmxh2"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssvq4"]
+atlas = ExtResource("1_u24sl")
+region = Rect2(64, 80, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_00oex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f5p60")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brfcc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kuip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8dtmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmxh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ssvq4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_omyp5"]
+radius = 6.0
+
+[node name="life" type="Node2D" unique_id=1118540345]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205475585]
+position = Vector2(-1, -6)
+scale = Vector2(1.125, 1)
+sprite_frames = SubResource("SpriteFrames_00oex")
+animation = &"idle"
+frame_progress = 0.89018565
+
+[node name="Area2D" type="Area2D" parent="." unique_id=284055760]
+position = Vector2(0, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2055140982]
+shape = SubResource("CircleShape2D_omyp5")
