@@ -99,6 +99,7 @@ sprite_frames = SubResource("SpriteFrames_psbcw")
 animation = &"fire"
 
 [node name="hitzone" type="Area2D" parent="." unique_id=267058892]
+position = Vector2(0, 4)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitzone" unique_id=1177427839]

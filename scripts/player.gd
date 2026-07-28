@@ -21,6 +21,13 @@ var is_knocked_back := false
 var fire_cooldown_timer: float = 0.0
 var bullets_in_magazine: int = 6
 
+@export var dash_distance: float = 100.0
+@export var dash_speed: float = 400.0
+@export var dash_energy_cost: float = 20.0
+var is_dashing: bool = false
+var dash_timer: float = 0.0
+var dash_direction: Vector2 = Vector2.ZERO
+
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_on_animation_finished)
@@ -33,7 +40,7 @@ func _exit_tree() -> void:
 		Global.player = null
 
 func take_damage(amount: float, knockback_velocity: Vector2 = Vector2.ZERO) -> void:
-	if current_health <= 0.0:
+	if current_health <= 0.0 or is_dashing:
 		return
 		
 	current_health = clamp(current_health - amount, 0.0, max_health)
@@ -71,6 +78,22 @@ func die() -> void:
 func _physics_process(delta: float) -> void:
 	if fire_cooldown_timer > 0.0:
 		fire_cooldown_timer -= delta
+		
+	if is_dashing:
+		dash_timer -= delta
+		velocity = dash_direction * dash_speed
+		if dash_timer <= 0.0:
+			is_dashing = false
+		move_and_slide()
+		_camera_flip()
+		return
+
+	if Input.is_action_just_pressed("dash") and Global.current_energy >= dash_energy_cost:
+		start_dash()
+		velocity = dash_direction * dash_speed
+		move_and_slide()
+		_camera_flip()
+		return
 		
 	var direction := Input.get_axis("backward", "forward")
 
@@ -163,3 +186,17 @@ func _camera_flip() -> void:
 	tween.tween_property(camera, "position:x", target_x, 2) \
 		.set_trans(Tween.TRANS_SINE) \
 		.set_ease(Tween.EASE_OUT)
+
+func start_dash() -> void:
+	is_dashing = true
+	dash_timer = dash_distance / dash_speed
+	
+	var direction := Input.get_axis("backward", "forward")
+	if direction != 0:
+		dash_direction = Vector2.RIGHT if direction > 0 else Vector2.LEFT
+	else:
+		dash_direction = Vector2.RIGHT if facing_right else Vector2.LEFT
+		
+	Global.current_energy -= dash_energy_cost
+	if sprite:
+		sprite.play("walk")

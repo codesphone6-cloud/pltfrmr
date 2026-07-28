@@ -14,7 +14,7 @@ signal rings_changed(count: int)
 
 var player: Node2D = null
 
-var max_energy: float = 100.0
+var max_energy: float = 60.0
 var current_energy: float = 0.0:
 	set(val):
 		current_energy = clamp(val, 0.0, max_energy)
