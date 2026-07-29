@@ -2,28 +2,20 @@
 
 [ext_resource type="Script" uid="uid://nnnngtbl5shi" path="res://scenes/test.gd" id="1_bl13t"]
 [ext_resource type="PackedScene" uid="uid://cjvfc8xf6oa0b" path="res://scenes/levels/first.tscn" id="2_bl13t"]
-[ext_resource type="LightmapGIData" uid="uid://8w00kwvddmeg" path="res://shaders/test.lmbake" id="3_iyx0m"]
 [ext_resource type="Texture2D" uid="uid://dxdv5edw3uc0i" path="res://assets/kenney_pixel-line-platformer/Tiles/tile_0032.png" id="3_j5jx5"]
-[ext_resource type="Texture2D" uid="uid://iaagnrvuo01e" path="res://icon.svg" id="4_74lek"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ij1v8"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_errlg"]
-sky_material = SubResource("ProceduralSkyMaterial_ij1v8")
+[ext_resource type="Texture2D" uid="uid://diuerlsql7j38" path="res://assets/1-bit_kit-craftpix/Tileset/Sprite-0001.png" id="3_lpvoh"]
 
 [sub_resource type="Environment" id="Environment_bl13t"]
-background_mode = 2
-sky = SubResource("Sky_errlg")
+tonemap_mode = 4
+tonemap_exposure = 1.04
+tonemap_agx_white = 13.0
+tonemap_agx_contrast = 1.16
 glow_enabled = true
-glow_intensity = 1.0
-glow_bloom = 0.5
+glow_intensity = 1.14
+glow_bloom = 0.35
 fog_enabled = true
-fog_mode = 1
-fog_light_color = Color(0.71638054, 0.5808948, 0.45431858, 1)
-fog_sun_scatter = 5.0
-fog_density = 1.0
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.2575
 fog_depth_curve = 0.5743492
 fog_depth_begin = 0.0
 fog_depth_end = 114.5
@@ -64,41 +56,36 @@ _surfaces = [{
 albedo_color = Color(0, 0, 0, 1)
 roughness = 0.5
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_si7kk"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_daiq8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_74lek"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bl13t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vrlf"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_si7kk")
-roughness = 0.55
 emission_enabled = true
-emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 1.6
-emission_operator = 1
-emission_texture = SubResource("ViewportTexture_daiq8")
+emission_energy_multiplier = 2.0
+emission_on_uv2 = true
+emission_texture = SubResource("ViewportTexture_74lek")
 normal_texture = SubResource("ViewportTexture_bl13t")
 proximity_fade_distance = 0.06
 stencil_flags = 2
 
 [sub_resource type="QuadMesh" id="QuadMesh_1vivr"]
 resource_local_to_scene = true
-lightmap_size_hint = Vector2i(7, 7)
+lightmap_size_hint = Vector2i(5, 5)
 material = SubResource("StandardMaterial3D_8vrlf")
 add_uv2 = true
+uv2_padding = 0.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpbop"]
 albedo_color = Color(0.51718444, 0.5171845, 0.51718444, 1)
-albedo_texture = ExtResource("3_j5jx5")
+albedo_texture = ExtResource("3_lpvoh")
 emission = Color(1, 0, 0, 1)
 emission_energy_multiplier = 0.15
 emission_operator = 1
 emission_texture = ExtResource("3_j5jx5")
-uv1_scale = Vector3(5, 5, 5)
+uv1_scale = Vector3(17.785, 17.785, 17.785)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 150.0
 texture_filter = 0
@@ -118,31 +105,26 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AAAAvwAAAL8AAAC/2FEkPML1qL0AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAC/AAAAvwAAAD8AAAC/AAAAvwAAAL8AAAA/AAAAvwAAAL8AAAC/AAAAvwAAAL8AAAA/AAAAPwAAAL8AAAC/lnJXPsL1qL0AAAC/2FEkPEjThT4AAAC/lnJXPkjThT4AAAC/AAAAvwAAAD8AAAA/AAAAvwAAAL8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAC/AAAAPwAAAD8AAAA/AAAAvwAAAD8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAD8AAAC/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAA/AAAAPwAAAL8AAAC/AAAAPwAAAL8AAAA/AAAAPwAAAD8AAAA/AAAAPwAAAD8AAAC/AAAAPwAAAD8AAAC/H4Xrvh+F674fheu+H4Xrvh+F6z4fheu+2FEkPML1qL0fheu+H4Xrvh+F674fheu+H4Xrvh+F674fhes+H4Xrvh+F6z4fheu+H4Xrvh+F674fheu+H4XrPh+F674fheu+H4Xrvh+F674fhes+lnJXPsL1qL0fheu+2FEkPEjThT4fheu+lnJXPkjThT4fheu+H4Xrvh+F6z4fhes+H4Xrvh+F674fhes+H4XrPh+F6z4fhes+H4Xrvh+F6z4fhes+H4Xrvh+F6z4fheu+H4Xrvh+F6z4fhes+H4XrPh+F6z4fhes+H4XrPh+F674fheu+H4XrPh+F6z4fheu+H4XrPh+F674fhes+H4XrPh+F674fhes+H4XrPh+F674fheu+H4XrPh+F6z4fhes+H4XrPh+F674fhes+H4XrPh+F6z4fheu+H4XrPh+F6z4fheu+2FEkPML1qL0fheu+2FEkPML1qL0AAAC/lnJXPsL1qL0AAAC/lnJXPsL1qL0fheu+2FEkPML1qL0fheu+2FEkPEjThT4fheu+2FEkPML1qL0AAAC/2FEkPEjThT4AAAC/lnJXPsL1qL0fheu+lnJXPsL1qL0AAAC/lnJXPkjThT4AAAC/lnJXPkjThT4fheu+2FEkPEjThT4fheu+lnJXPkjThT4fheu+2FEkPEjThT4AAAC/lnJXPkjThT4AAAC//////wAA/z//////AAD/P/////8AAP8/AAAAgP9//n8AAACA/3/+fwAAAID/f/5/AIAAAP//AAAAgAAA//8AAACAAAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAAAgP9//n//f/9/AAD/P/9//38AAP8//3//fwAA/z8AgP////8AAACA/////wAAAID/////AAD/////AAD/P/////8AAP8/AIAAAP//AAD/f/9/AAD/P///AID/f/5///8AgP9//n///wCA/3/+fwCA/////wAA//8AgP9//n//f/9/AAD/v/9//38AAP+//3//fwAA/7///wCA/38AgP//AID/fwCA//8AgP9/AIAAgP///////wCA////////AID/////////f/9/AAD/v/9//38AAP+//3//fwAA/7///wCA/38AgP////8AAP+//////wAA/7//////AAD/vwCAAAD/////AIAAAP////8AgAAA//////9//38AAP+//3//fwAA/78AgP////////////8AAP+/AAAAgP9/AIAAAACA/38AgAAAAID/fwCAAIAAAP////8AAACA/38AgACA////////AID///////8AgP///////wCA//////////8AgP9/AID//wCA/38AgP//AID/fwCA//8AgP9/AIAAAACA/38AgAAAAID/fwCAAAAAgP9/AIAAAACA/38AgACAAAD/////AIAAAP////8AgAAA/////wCAAAD/////")
 }]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyx0m"]
-albedo_texture = ExtResource("4_74lek")
-emission_enabled = true
-emission_texture = ExtResource("4_74lek")
-
-[sub_resource type="QuadMesh" id="QuadMesh_iyx0m"]
-material = SubResource("StandardMaterial3D_iyx0m")
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_74lek"]
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
-emission_energy_multiplier = 2.5
+emission_energy_multiplier = 2.15
 
 [sub_resource type="BoxMesh" id="BoxMesh_74lek"]
 material = SubResource("StandardMaterial3D_74lek")
+size = Vector3(1, 1, 0.5041504)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5jx5"]
+albedo_color = Color(1.1783876, 0.26916268, 0, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_74lek"]
+material = SubResource("StandardMaterial3D_j5jx5")
+text = "ARC AID"
+font_size = 127
+uppercase = true
 
 [node name="Node3D" type="Node3D" unique_id=1990152076]
 script = ExtResource("1_bl13t")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=320840490]
-transform = Transform3D(-0.90452445, -0.41029227, 0.11617145, -0.37137386, 0.8918464, 0.25824657, -0.20956367, 0.19044727, -0.9590687, 0, 0, 0)
-light_color = Color(0.9361941, 0.61948043, 0.10708479, 1)
-light_energy = 1.84
-shadow_enabled = true
-directional_shadow_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1709784620]
 environment = SubResource("Environment_bl13t")
@@ -164,8 +146,8 @@ transform = Transform3D(0.915, 0, 0, 0, 0.915, 0, 0, 0, 0.915, -0.0011209808, 0,
 mesh = SubResource("QuadMesh_1vivr")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="CSGBakedMeshInstance3D" unique_id=1278175919]
-transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -1.4748641e-08, 0.028277993, 0.50611436)
-light_energy = 2.0
+transform = Transform3D(-0.51150894, 0, 3.950675e-08, 0, 1, 0, -7.7235704e-08, 0, -1, -1.419852e-08, 0.028277993, 0.48151004)
+light_energy = 1.475
 area_range = 3.53
 area_attenuation = 2.0
 area_size = Vector2(1.371464, 0.87783504)
@@ -175,7 +157,11 @@ transform = Transform3D(0.01570728, 0.15469131, 0.987838, 0, 0.98795986, -0.1547
 fov = 60.5
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1692537444]
+scaling_3d_mode = 5
+anisotropic_filtering_level = 0
+canvas_item_default_texture_filter = 0
 size = Vector2i(1152, 648)
+render_target_update_mode = 4
 
 [node name="Node2D" parent="SubViewport" unique_id=603008432 instance=ExtResource("2_bl13t")]
 
@@ -183,26 +169,32 @@ size = Vector2i(1152, 648)
 transform = Transform3D(15, 0, 0, 0, 8, 0, 0, 0, 15, 0, 2.0740266, 0)
 mesh = SubResource("ArrayMesh_iyx0m")
 
-[node name="LightmapGI" type="LightmapGI" parent="." unique_id=1125977155]
-quality = 2
-bounces = 4
-directional = true
-shadowmask_mode = 2
-interior = true
-light_data = ExtResource("3_iyx0m")
-
 [node name="bg" type="Node3D" parent="." unique_id=247216513]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="bg" unique_id=1090938787]
-transform = Transform3D(-8.9504844e-08, 2.3147528e-08, 2.115, 0.5295537, 2.0476322, 0, -2.0476322, 0.5295537, -9.244959e-08, -6.89, 4.402, 5.169)
-mesh = SubResource("QuadMesh_iyx0m")
-
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="bg" unique_id=1258945711]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 2, -6.802353, 5.624519, -1.5541792)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 12.134592, 2.506269, 5.624519, 0.59705067)
 mesh = SubResource("BoxMesh_74lek")
 
 [node name="AreaLight3D" type="AreaLight3D" parent="bg/MeshInstance3D2" unique_id=1180331125]
-transform = Transform3D(-9.9512185e-09, 0.72778755, -0.68580264, 3.1812597e-08, 0.68580264, 0.72778755, 1, -1.4574791e-08, -2.9977386e-08, 0.83137894, 0, 0)
+transform = Transform3D(-1, -1.509958e-07, -6.600236e-15, 0, -4.371139e-08, 1, -1.509958e-07, 1, 4.371139e-08, 0.83137894, 13.897585, 0.101669386)
 light_energy = 3.0
-area_attenuation = 2.0
-area_size = Vector2(1.6302689, 0.19134998)
+area_range = 12.371
+area_attenuation = 0.208
+area_size = Vector2(9.991037, 12.328534)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="bg/MeshInstance3D2" unique_id=1159076708]
+transform = Transform3D(-5, -2.6520993e-05, 1.9106858e-14, 0, -3.6022139e-09, -5, 4.3711387e-07, -0.08240903, 5.937099e-11, 0.83137894, -5.1142254, 0.101669386)
+light_energy = 3.0
+area_range = 12.371
+area_attenuation = 0.208
+area_size = Vector2(9.991037, 12.328534)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="bg" unique_id=1193835911]
+transform = Transform3D(-6.075882e-08, 0.19969533, 1.3855228, 0, 2.4819794, -0.11147652, -1.3899999, -8.72896e-09, -6.0563124e-08, -6.615012, 2.6914244, 0.59705067)
+mesh = SubResource("TextMesh_74lek")
+
+[node name="AreaLight3D" type="AreaLight3D" parent="bg/MeshInstance3D3" unique_id=1969404039]
+transform = Transform3D(0.71942455, 2.220446e-16, 3.5527137e-15, 0, 0.40160644, 3.7252903e-09, -7.1054274e-15, -7.450581e-09, 0.71942437, 0.008466274, 0.0020138621, 0.04974556)
+area_range = 0.3
+area_attenuation = 3.376
+area_size = Vector2(8.386421, 3.378974)
