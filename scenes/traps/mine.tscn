@@ -117,3 +117,5 @@ collision_layer = 0
 position = Vector2(-0.5, -24.5)
 shape = SubResource("CircleShape2D_detection")
 debug_color = Color(2.4065375e-06, 0.64912933, 0.1675739, 0.41960785)
+
+[connection signal="area_entered" from="detection_area" to="." method="_on_detection_area_area_entered"]

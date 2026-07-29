@@ -283,6 +283,9 @@ animations = [{
 radius = 6.0
 height = 26.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_781jo"]
+size = Vector2(241, 15)
+
 [node name="vile" type="CharacterBody2D" unique_id=1303194017]
 script = ExtResource("1_781jo")
 patrol_distance = 600.0
@@ -310,3 +313,11 @@ position = Vector2(1, -22)
 rotation = -1.3971163
 scale = Vector2(0.99999994, 0.99999994)
 target_position = Vector2(-16.726608, 43.545624)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1849139948]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=706577266]
+position = Vector2(120, -16.5)
+shape = SubResource("RectangleShape2D_781jo")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

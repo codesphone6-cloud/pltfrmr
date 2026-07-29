@@ -62,3 +62,7 @@ func _apply_blast_damage() -> void:
 				# Combine direction and standard upward boost to lift player off floor
 				var knockback_vel = (knockback_dir + Vector2.UP * 0.5).normalized() * knockback_force
 				body.take_damage(damage, knockback_vel)
+
+
+func _on_detection_area_area_entered(area: Area2D) -> void:
+	trigger_blast()

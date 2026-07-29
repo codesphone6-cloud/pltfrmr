@@ -158,9 +158,13 @@ func shoot(direction: float) -> void:
 	fire_cooldown_timer = fire_rate
 
 	var bullet = bullet_scene.instantiate()
+	print(bullet.name)
 	if "shooter" in bullet:
 		bullet.shooter = self
-	get_tree().current_scene.add_child(bullet)
+	#get_tree().current_scene.add_child(bullet)
+	self.add_child(bullet)
+	bullet.top_level = true
+	
 
 	bullet.global_position = muzzle.global_position
 

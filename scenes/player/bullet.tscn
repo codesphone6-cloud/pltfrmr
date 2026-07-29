@@ -73,4 +73,3 @@ texture_filter = 1
 position = Vector2(-3, -6)
 sprite_frames = SubResource("SpriteFrames_00oex")
 animation = &"flying"
-frame_progress = 0.07806439

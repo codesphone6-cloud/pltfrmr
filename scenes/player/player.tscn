@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c6k3go6iomppv" path="res://scripts/player.gd" id="1_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dv36you75ffjc" path="res://assets/1-bit_kit-craftpix/Main_Characters/Char_Boy.png" id="2_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://b1rtp2ixhjcwk" path="res://scenes/player/hud.tscn" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://dnm7jg8m1xvtb" path="res://shaders/crt_shader.tscn" id="3_lvxji"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gmlin"]
 atlas = ExtResource("2_qlg0r")
@@ -306,7 +307,7 @@ shape = SubResource("CapsuleShape2D_00oex")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1498935027]
 position = Vector2(140, -70)
 scale = Vector2(-1, 1)
-zoom = Vector2(2, 2)
+zoom = Vector2(3, 3)
 limit_left = -128
 limit_right = 1176
 limit_bottom = 840
@@ -315,6 +316,8 @@ drag_vertical_enabled = true
 drag_top_margin = 0.62
 drag_bottom_margin = 0.05
 editor_draw_drag_margin = true
+
+[node name="CRT_SHADER" parent="Camera2D" unique_id=259628188 instance=ExtResource("3_lvxji")]
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=466864948]
 position = Vector2(11, -14)
