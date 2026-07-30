@@ -10,12 +10,12 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_errlg"]
+[sub_resource type="Sky" id="Sky_j5jx5"]
 sky_material = SubResource("ProceduralSkyMaterial_ij1v8")
 
 [sub_resource type="Environment" id="Environment_bl13t"]
 background_mode = 2
-sky = SubResource("Sky_errlg")
+sky = SubResource("Sky_j5jx5")
 glow_enabled = true
 glow_intensity = 1.0
 glow_bloom = 0.5
@@ -64,23 +64,23 @@ _surfaces = [{
 albedo_color = Color(0, 0, 0, 1)
 roughness = 0.5
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_si7kk"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_my6go"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_daiq8"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_nchya"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bl13t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vrlf"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_si7kk")
+albedo_texture = SubResource("ViewportTexture_my6go")
 roughness = 0.55
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 emission_energy_multiplier = 1.6
 emission_operator = 1
-emission_texture = SubResource("ViewportTexture_daiq8")
+emission_texture = SubResource("ViewportTexture_nchya")
 normal_texture = SubResource("ViewportTexture_bl13t")
 proximity_fade_distance = 0.06
 stencil_flags = 2
