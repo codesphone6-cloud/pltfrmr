@@ -78,6 +78,7 @@ func _physics_process(delta: float) -> void:
 		evaluated_bullets = evaluated_bullets.filter(func(b): return is_instance_valid(b) and b.global_position.distance_to(global_position) < 200.0)
 		var bullets_in_scene = get_tree().get_nodes_in_group("bullets")
 		for bullet in bullets_in_scene:
+			
 			if not is_instance_valid(bullet) or bullet.shooter == self or bullet in evaluated_bullets:
 				continue
 			
@@ -360,3 +361,7 @@ func _on_animation_finished() -> void:
 		end_attack()
 	elif animated_sprite_2d.animation == "death":
 		queue_free()
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	pass # Replace with function body.

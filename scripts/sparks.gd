@@ -25,7 +25,10 @@ func _run_flame_cycle() -> void:
 		if sprite:
 			sprite.play("idle")
 		
+		$hitzone/CollisionShape2D.disabled = true
+		
 		await get_tree().create_timer(idle_duration).timeout
+		$hitzone/CollisionShape2D.disabled = false
 		if not is_inside_tree():
 			return
 		

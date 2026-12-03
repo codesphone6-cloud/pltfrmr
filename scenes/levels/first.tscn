@@ -914,6 +914,7 @@ _data = {
 }
 
 [node name="Node2D" type="Node2D" unique_id=603008432]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
 
 [node name="bg" type="CanvasLayer" parent="." unique_id=1165682849]
 layer = -1
@@ -936,10 +937,10 @@ tile_set = SubResource("TileSet_5k420")
 
 [node name="ColorRect" type="ColorRect" parent="bg" unique_id=1244885175]
 material = SubResource("ShaderMaterial_trrye")
-offset_left = -457.0
-offset_top = -240.0
-offset_right = 1511.0
-offset_bottom = 1239.0
+offset_left = -297.5
+offset_top = -225.83333
+offset_right = 1670.5
+offset_bottom = 1253.1666
 color = Color(0.012617188, 0.012617188, 0.012617188, 1)
 
 [node name="border" type="TileMapLayer" parent="." unique_id=682041952]

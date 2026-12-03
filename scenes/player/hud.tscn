@@ -80,7 +80,7 @@ script = ExtResource("1_g5ksd")
 layout_mode = 0
 offset_right = 60.0
 offset_bottom = 40.0
-scale = Vector2(4, 4)
+scale = Vector2(4, 3)
 texture = SubResource("AtlasTexture_vt1kt")
 
 [node name="health" type="TextureProgressBar" parent="profile" unique_id=1754963541]
@@ -121,9 +121,9 @@ expand_mode = 1
 
 [node name="ammo" type="TextureRect" parent="." unique_id=599679867]
 layout_mode = 0
-offset_top = 168.0
+offset_top = 122.65
 offset_right = 40.0
-offset_bottom = 208.0
+offset_bottom = 162.64984
 texture = SubResource("AtlasTexture_e3jjs")
 
 [node name="count" type="Label" parent="ammo" unique_id=565290275]
@@ -134,9 +134,9 @@ offset_bottom = 40.0
 
 [node name="star" type="TextureRect" parent="." unique_id=1760514367]
 layout_mode = 0
-offset_top = 216.0
+offset_top = 165.135
 offset_right = 40.5
-offset_bottom = 255.5
+offset_bottom = 204.635
 texture = SubResource("AtlasTexture_oxl5d")
 
 [node name="count" type="Label" parent="star" unique_id=73231434]
